@@ -4,10 +4,10 @@ One line a week, before your studio check-in. Three questions: what did I do, wh
 
 | Week | What I did (link a commit) | Requirements done | What is next | What is blocking me |
 |---|---|---|---|---|
-| 7 | | | | |
-| 8 | | | | |
-| 9 | | | | |
-| 10 | | | | |
+| 7 | Read the brief and the starter guide; set up the repository from the starter kit (`82b6d4f`, pushed 12 Nov) | — | Dashboard skeleton, data plan | — |
+| 8 | Built the clinician dashboard: live vitals feed and tiles (`9b039c6`), trend charts and reading history (`10d9553`), Critical alerts, escalation and per-patient thresholds (`fea4ece`), landing page and redesign (`6318302`), page transitions and polish (`1111c17`). 113 unit tests | R1, R4, R8, R9, R10 (dashboard); R2, R3, R5, R6 partly | Model and API | Notebook 01 and the Week 8 API milestone not started |
+| 9 | Gap analysis against the brief and the starter guide; status report and plan to the deadline; first version of the presentation slides | — | Simulator, model and API | Python and Docker not installed |
+| 10 | Filled in the requirements checklist, test plan (dashboard evidence), assumptions log, ADR 2 (dashboard stack), README and architecture diagram; installing Python and Docker | — | Simulator and dataset, notebook 01, second model, ADR 1 | — |
 | 11 | | | | |
 | 12 | | | | |
 | Deadline: Fri 11 Dec, 4 pm | | | | |

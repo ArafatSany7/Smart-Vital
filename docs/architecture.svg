@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6B6157"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F6F1E8"/>
+  <text x="60" y="70" font-size="34" font-weight="600" fill="#1C1916">Smart Vitals: target architecture</text>
+  <text x="60" y="108" font-size="20" fill="#5B5249">Readings flow from the edge through MQTT to the model API; alerts flow back to the assigned clinician. Built parts are solid; parts still to build are dashed.</text>
+
+  <rect x="60" y="150" width="340" height="660" rx="20" fill="#ECE4D6" stroke="#B9A58C" stroke-width="2"/>
+  <text x="90" y="192" font-size="20" font-weight="700" fill="#6B6157" letter-spacing="2">EDGE: PATIENT SIDE</text>
+
+  <rect x="440" y="150" width="1100" height="660" rx="20" fill="none" stroke="#B9A58C" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="470" y="192" font-size="20" font-weight="700" fill="#6B6157" letter-spacing="2">CLOUD: CONTAINERS (DOCKER COMPOSE)</text>
+
+  <g>
+    <rect x="100" y="250" width="260" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="230" y="300" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Simulator</text>
+    <text x="230" y="332" font-size="18" fill="#5B5249" text-anchor="middle">wearable stand-in, Python</text>
+    <text x="230" y="358" font-size="18" fill="#5B5249" text-anchor="middle">faults built in (R2, R9)</text>
+  </g>
+  <g>
+    <rect x="100" y="580" width="260" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="230" y="630" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Edge rule</text>
+    <text x="230" y="662" font-size="18" fill="#5B5249" text-anchor="middle">points rule on the device</text>
+    <text x="230" y="688" font-size="18" fill="#5B5249" text-anchor="middle">alerts if cloud is offline</text>
+  </g>
+
+  <g>
+    <rect x="480" y="250" width="300" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="630" y="300" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">MQTT broker</text>
+    <text x="630" y="332" font-size="18" fill="#5B5249" text-anchor="middle">Mosquitto</text>
+    <text x="630" y="358" font-size="18" fill="#5B5249" text-anchor="middle">one topic per patient, QoS 1</text>
+  </g>
+  <g>
+    <rect x="860" y="250" width="300" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1010" y="300" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Ingest service</text>
+    <text x="1010" y="332" font-size="18" fill="#5B5249" text-anchor="middle">validate, de-duplicate,</text>
+    <text x="1010" y="358" font-size="18" fill="#5B5249" text-anchor="middle">order late readings (R9)</text>
+  </g>
+  <g>
+    <rect x="1220" y="250" width="290" height="130" rx="16" fill="#E9D6CB" stroke="#9A4A24" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="1365" y="300" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Model API</text>
+    <text x="1365" y="332" font-size="18" fill="#5B5249" text-anchor="middle">FastAPI + trained model</text>
+    <text x="1365" y="358" font-size="18" fill="#5B5249" text-anchor="middle">classifies each reading (R3)</text>
+  </g>
+  <g>
+    <rect x="1220" y="580" width="290" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1365" y="630" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Database</text>
+    <text x="1365" y="662" font-size="18" fill="#5B5249" text-anchor="middle">readings, alerts,</text>
+    <text x="1365" y="688" font-size="18" fill="#5B5249" text-anchor="middle">thresholds, audit (R6, R10)</text>
+  </g>
+  <g>
+    <rect x="860" y="580" width="300" height="130" rx="16" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1010" y="630" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Alert service</text>
+    <text x="1010" y="662" font-size="18" fill="#5B5249" text-anchor="middle">one alert per episode,</text>
+    <text x="1010" y="688" font-size="18" fill="#5B5249" text-anchor="middle">escalation (R4)</text>
+  </g>
+  <g>
+    <rect x="480" y="580" width="300" height="130" rx="16" fill="#DCEBE1" stroke="#1F5A40" stroke-width="3"/>
+    <text x="630" y="630" font-size="24" font-weight="600" fill="#1C1916" text-anchor="middle">Clinician dashboard</text>
+    <text x="630" y="662" font-size="18" fill="#1F5A40" text-anchor="middle">Next.js, built and tested</text>
+    <text x="630" y="688" font-size="18" fill="#1F5A40" text-anchor="middle">sign-in, trends (R5, R8)</text>
+  </g>
+
+  <g fill="none" stroke="#6B6157" stroke-width="2.5">
+    <path d="M360 315H472" marker-end="url(#arrow)"/>
+    <path d="M780 315H852" marker-end="url(#arrow)"/>
+    <path d="M1160 315H1212" marker-end="url(#arrow)"/>
+    <path d="M1365 380V572" marker-end="url(#arrow)"/>
+    <path d="M1220 645H1168" marker-end="url(#arrow)"/>
+    <path d="M860 645H788" marker-end="url(#arrow)"/>
+    <path d="M230 380V572" marker-end="url(#arrow)"/>
+  </g>
+  <text x="1350" y="480" font-size="16" fill="#5B5249" text-anchor="end">store reading + verdict</text>
+  <text x="824" y="628" font-size="16" fill="#5B5249" text-anchor="middle">REST</text>
+  <text x="245" y="480" font-size="16" fill="#5B5249">same reading</text>
+
+  <rect x="60" y="836" width="22" height="22" rx="4" fill="#DCEBE1" stroke="#1F5A40" stroke-width="2"/>
+  <text x="94" y="854" font-size="18" fill="#1C1916">Built</text>
+  <rect x="170" y="836" width="22" height="22" rx="4" fill="#FBF8F2" stroke="#6B6157" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="204" y="854" font-size="18" fill="#1C1916">To build</text>
+  <text x="330" y="854" font-size="18" fill="#5B5249">No real patient data at any stage: every reading is simulated (R7).</text>
+</svg>

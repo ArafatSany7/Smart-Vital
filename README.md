@@ -14,21 +14,25 @@ No real patient data is used at any stage.
 
 Readings come from a simulated wearable on the patient side (the edge), travel over MQTT to an ingest service that validates them, and are classified by the trained model behind an API in the cloud. Readings, verdicts and alerts are stored per patient, and the alert service notifies the clinician dashboard. A light rule on the edge keeps alerting if the cloud cannot be reached. The cloud services run as containers with Docker Compose. Key decisions: [`docs/adr/`](docs/adr/).
 
-**Current status (28 November 2026):** the clinician dashboard is built and tested. The simulator, model, API, database and containers are in progress.
+**Current status (28 November 2026):** the clinician dashboard, the simulator and the trained model are built and tested. The API, MQTT broker, database and containers are in progress.
 
 ## How the requirements are met
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).
 
 ## Data
-Simulated by our own code; how the readings and labels are made: [`data/DATA_CARD.md`](data/DATA_CARD.md). No real patient data is used.
+Simulated by our own code (`simulator/`): 240 patients whose risk group comes from their chronic conditions and history, one reading a minute for 3 hours, with deterioration episodes, sensor noise, dropouts and impossible values built in. How the readings and labels are made: [`data/DATA_CARD.md`](data/DATA_CARD.md). No real patient data is used.
 
 ## Model and results
-| Measure | Baseline | My model | My target |
-|---|---|---|---|
-| Recall for Critical | [to add] | [to add] | [to add] |
-| F1 (macro) | [to add] | [to add] | [to add] |
+Gradient boosting on the latest reading plus the patient's recent readings, answering Critical at 20% certainty (ADR 3). Tested on 48 patients no model saw:
 
-Details and the confusion matrix: [`docs/results/`](docs/results/).
+| Measure | Baseline (always Normal) | Points rule on the reading | First model (random forest) | My model | My target |
+|---|---|---|---|---|---|
+| Recall for Critical | 0.000 | 0.828 | 0.847 | **0.896** | at least 0.90 |
+| False alarms per 100 Normal readings | 0 | 0.06 | 0.09 | **0.07** | at most 1 |
+| F1 (macro) | 0.294 | 0.829 | 0.824 | **0.833** | |
+| Recall for Critical when a vital is missing | 0.000 | 0.646 | 0.707 | **0.841** | |
+
+The model narrowly misses the recall target against the labels as given; against the patients' true state (before the deliberate 2% label noise) it finds 95.5% of Critical readings. Comparison of five approaches, cross-validation, confusion matrices, alert-level and per-group results: [`docs/results/model_comparison.md`](docs/results/model_comparison.md); first model: [`docs/results/first_model.md`](docs/results/first_model.md); the comparison argued: [`docs/approaches.md`](docs/approaches.md).
 
 ## How to run it
 
@@ -48,17 +52,26 @@ cd dashboard
 npm test         # 113 unit tests (Vitest)
 ```
 
-### The model and tests (Python)
+### The simulator, model and tests (Python)
 Requires Python 3.12.
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows; on macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest
+pytest                          # 89 tests: rules, NEWS2, cleaning, simulator, faults, features, model
 ```
 
-The simulator, the API and `docker compose up` will be added here as they are built.
+To rebuild the data and the models from scratch:
+
+```bash
+python -m simulator.dataset     # writes data/smart_vitals_*.csv (same seed, same data)
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 01_first_model.ipynb
+jupyter nbconvert --to notebook --execute --inplace 02_model_comparison.ipynb
+```
+
+The API and `docker compose up` will be added here as they are built.
 
 ## Assumptions and limitations
 See [`docs/assumptions.md`](docs/assumptions.md). The dashboard's current limitations (mock sign-in, history kept in the browser, the points rule standing in for the model) are listed in [`dashboard/README.md`](dashboard/README.md#limitations).

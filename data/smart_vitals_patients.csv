@@ -1,0 +1,241 @@
+patient_id,age,conditions,admissions_last_year,risk_score,risk_level,risk_group,diabetic
+S001,82,hypertension,1,4,2,Medium,0
+S002,80,hypertension,0,2,1,Low,0
+S003,64,type 2 diabetes,0,1,1,Low,1
+S004,70,hypertension,0,1,1,Low,0
+S005,41,type 2 diabetes,0,1,1,Low,1
+S006,58,hypertension,0,1,1,Low,0
+S007,66,type 2 diabetes,1,3,1,Low,1
+S008,88,cardiac arrhythmia; COPD,0,5,2,Medium,0
+S009,90,hypertension,0,2,1,Low,0
+S010,51,type 2 diabetes,0,1,1,Low,1
+S011,90,hypertension; type 2 diabetes,1,5,2,Medium,1
+S012,73,hypertension,1,3,1,Low,0
+S013,58,COPD,0,2,1,Low,0
+S014,89,type 2 diabetes,0,2,1,Low,1
+S015,67,hypertension; type 2 diabetes; heart failure,0,5,2,Medium,1
+S016,89,cardiac arrhythmia,1,5,2,Medium,0
+S017,60,hypertension; COPD,0,3,1,Low,0
+S018,56,hypertension; cardiac arrhythmia,1,5,2,Medium,0
+S019,53,hypertension; type 2 diabetes,0,2,1,Low,1
+S020,68,hypertension,0,1,1,Low,0
+S021,65,hypertension,1,3,1,Low,0
+S022,55,hypertension; type 2 diabetes; cardiac arrhythmia; heart failure,0,7,3,High,1
+S023,60,hypertension,1,3,1,Low,0
+S024,68,hypertension; type 2 diabetes; heart failure,3,9,3,High,1
+S025,89,type 2 diabetes; cardiac arrhythmia,2,8,3,High,1
+S026,84,cardiac arrhythmia; COPD,1,7,3,High,0
+S027,83,COPD,0,3,1,Low,0
+S028,82,hypertension; type 2 diabetes; cardiac arrhythmia,0,5,2,Medium,1
+S029,68,hypertension,1,3,1,Low,0
+S030,74,cardiac arrhythmia,0,2,1,Low,0
+S031,52,hypertension; cardiac arrhythmia; heart failure,0,6,3,High,0
+S032,73,hypertension,1,3,1,Low,0
+S033,51,COPD,0,2,1,Low,0
+S034,58,hypertension,0,1,1,Low,0
+S035,68,hypertension,0,1,1,Low,0
+S036,71,hypertension; heart failure,1,6,3,High,0
+S037,64,hypertension; COPD,0,3,1,Low,0
+S038,40,hypertension; type 2 diabetes,0,2,1,Low,1
+S039,78,hypertension,0,2,1,Low,0
+S040,54,type 2 diabetes; cardiac arrhythmia,0,3,1,Low,1
+S041,57,hypertension,1,3,1,Low,0
+S042,61,type 2 diabetes,0,1,1,Low,1
+S043,40,hypertension; cardiac arrhythmia,0,3,1,Low,0
+S044,46,COPD,1,4,2,Medium,0
+S045,56,hypertension; type 2 diabetes,1,4,2,Medium,1
+S046,65,hypertension,0,1,1,Low,0
+S047,47,hypertension,0,1,1,Low,0
+S048,78,COPD,0,3,1,Low,0
+S049,87,type 2 diabetes,0,2,1,Low,1
+S050,83,hypertension,1,4,2,Medium,0
+S051,90,type 2 diabetes; cardiac arrhythmia; heart failure,1,9,3,High,1
+S052,48,type 2 diabetes,1,3,1,Low,1
+S053,42,hypertension,0,1,1,Low,0
+S054,81,type 2 diabetes,1,4,2,Medium,1
+S055,80,hypertension,0,2,1,Low,0
+S056,57,hypertension,1,3,1,Low,0
+S057,63,COPD,0,2,1,Low,0
+S058,87,hypertension,0,2,1,Low,0
+S059,60,hypertension,0,1,1,Low,0
+S060,79,hypertension,2,6,3,High,0
+S061,75,hypertension,1,4,2,Medium,0
+S062,67,hypertension; type 2 diabetes,0,2,1,Low,1
+S063,77,hypertension; heart failure,3,9,3,High,0
+S064,84,hypertension; heart failure,0,5,2,Medium,0
+S065,69,hypertension; heart failure,0,4,2,Medium,0
+S066,71,type 2 diabetes; heart failure,0,4,2,Medium,1
+S067,43,hypertension,1,3,1,Low,0
+S068,52,hypertension; type 2 diabetes,2,6,3,High,1
+S069,73,cardiac arrhythmia; heart failure,0,5,2,Medium,0
+S070,65,hypertension,0,1,1,Low,0
+S071,60,type 2 diabetes,0,1,1,Low,1
+S072,40,type 2 diabetes; COPD,0,3,1,Low,1
+S073,48,hypertension; type 2 diabetes; cardiac arrhythmia; COPD,1,8,3,High,1
+S074,40,heart failure,0,3,1,Low,0
+S075,48,hypertension,1,3,1,Low,0
+S076,72,hypertension; type 2 diabetes,1,4,2,Medium,1
+S077,82,hypertension,0,2,1,Low,0
+S078,50,hypertension,2,5,2,Medium,0
+S079,53,hypertension; cardiac arrhythmia; heart failure,0,6,3,High,0
+S080,86,hypertension; cardiac arrhythmia,0,4,2,Medium,0
+S081,87,COPD,0,3,1,Low,0
+S082,68,hypertension,0,1,1,Low,0
+S083,60,hypertension; type 2 diabetes,0,2,1,Low,1
+S084,53,cardiac arrhythmia,0,2,1,Low,0
+S085,71,hypertension; type 2 diabetes,1,4,2,Medium,1
+S086,80,hypertension,0,2,1,Low,0
+S087,88,type 2 diabetes,1,4,2,Medium,1
+S088,47,hypertension,0,1,1,Low,0
+S089,73,hypertension,2,5,2,Medium,0
+S090,40,hypertension; cardiac arrhythmia,0,3,1,Low,0
+S091,52,type 2 diabetes; cardiac arrhythmia,0,3,1,Low,1
+S092,87,hypertension; COPD,1,6,3,High,0
+S093,74,hypertension,1,3,1,Low,0
+S094,81,hypertension; cardiac arrhythmia,0,4,2,Medium,0
+S095,77,COPD; heart failure,0,6,3,High,0
+S096,70,hypertension,1,3,1,Low,0
+S097,53,hypertension,0,1,1,Low,0
+S098,46,hypertension,0,1,1,Low,0
+S099,72,hypertension; type 2 diabetes; cardiac arrhythmia,0,4,2,Medium,1
+S100,73,hypertension,0,1,1,Low,0
+S101,80,hypertension,1,4,2,Medium,0
+S102,63,type 2 diabetes,0,1,1,Low,1
+S103,77,hypertension,1,4,2,Medium,0
+S104,59,hypertension,0,1,1,Low,0
+S105,48,hypertension; COPD,0,3,1,Low,0
+S106,80,hypertension,0,2,1,Low,0
+S107,48,cardiac arrhythmia; COPD,0,4,2,Medium,0
+S108,44,type 2 diabetes,0,1,1,Low,1
+S109,81,cardiac arrhythmia,0,3,1,Low,0
+S110,62,COPD,1,4,2,Medium,0
+S111,67,hypertension,1,3,1,Low,0
+S112,89,hypertension; heart failure,0,5,2,Medium,0
+S113,60,hypertension; type 2 diabetes,0,2,1,Low,1
+S114,78,hypertension; type 2 diabetes,0,3,1,Low,1
+S115,86,hypertension,0,2,1,Low,0
+S116,88,hypertension,0,2,1,Low,0
+S117,41,type 2 diabetes,1,3,1,Low,1
+S118,47,hypertension; heart failure,0,4,2,Medium,0
+S119,84,COPD,0,3,1,Low,0
+S120,56,hypertension,1,3,1,Low,0
+S121,46,hypertension; type 2 diabetes,0,2,1,Low,1
+S122,78,hypertension; type 2 diabetes,0,3,1,Low,1
+S123,60,type 2 diabetes,1,3,1,Low,1
+S124,50,hypertension; type 2 diabetes,0,2,1,Low,1
+S125,50,hypertension; heart failure,0,4,2,Medium,0
+S126,43,COPD,1,4,2,Medium,0
+S127,41,hypertension; type 2 diabetes; cardiac arrhythmia; COPD,2,10,3,High,1
+S128,73,hypertension; type 2 diabetes,0,2,1,Low,1
+S129,57,type 2 diabetes; cardiac arrhythmia; COPD,0,5,2,Medium,1
+S130,53,COPD,0,2,1,Low,0
+S131,54,hypertension,2,5,2,Medium,0
+S132,64,type 2 diabetes,1,3,1,Low,1
+S133,51,hypertension,0,1,1,Low,0
+S134,54,hypertension,1,3,1,Low,0
+S135,64,hypertension,0,1,1,Low,0
+S136,72,hypertension,0,1,1,Low,0
+S137,73,hypertension; type 2 diabetes; cardiac arrhythmia,0,4,2,Medium,1
+S138,46,hypertension; type 2 diabetes; COPD,1,6,3,High,1
+S139,86,hypertension; type 2 diabetes,1,5,2,Medium,1
+S140,84,hypertension; type 2 diabetes,1,5,2,Medium,1
+S141,50,type 2 diabetes,2,5,2,Medium,1
+S142,43,hypertension,0,1,1,Low,0
+S143,55,hypertension,0,1,1,Low,0
+S144,53,hypertension,0,1,1,Low,0
+S145,67,hypertension; cardiac arrhythmia,0,3,1,Low,0
+S146,90,hypertension; heart failure,0,5,2,Medium,0
+S147,85,hypertension; type 2 diabetes,0,3,1,Low,1
+S148,80,hypertension,2,6,3,High,0
+S149,84,hypertension,1,4,2,Medium,0
+S150,41,hypertension,0,1,1,Low,0
+S151,61,heart failure,1,5,2,Medium,0
+S152,84,hypertension; COPD,0,4,2,Medium,0
+S153,69,hypertension; type 2 diabetes,1,4,2,Medium,1
+S154,75,hypertension,0,2,1,Low,0
+S155,50,hypertension; COPD,0,3,1,Low,0
+S156,81,hypertension; type 2 diabetes; cardiac arrhythmia,1,7,3,High,1
+S157,85,hypertension,1,4,2,Medium,0
+S158,51,hypertension,0,1,1,Low,0
+S159,45,hypertension,2,5,2,Medium,0
+S160,74,hypertension; COPD,0,3,1,Low,0
+S161,62,cardiac arrhythmia; COPD,0,4,2,Medium,0
+S162,64,type 2 diabetes,0,1,1,Low,1
+S163,71,hypertension; type 2 diabetes,0,2,1,Low,1
+S164,57,hypertension,2,5,2,Medium,0
+S165,53,heart failure,0,3,1,Low,0
+S166,70,hypertension; COPD,0,3,1,Low,0
+S167,74,hypertension,1,3,1,Low,0
+S168,46,hypertension; type 2 diabetes,1,4,2,Medium,1
+S169,85,hypertension; type 2 diabetes,0,3,1,Low,1
+S170,47,hypertension,1,3,1,Low,0
+S171,64,type 2 diabetes; cardiac arrhythmia,2,7,3,High,1
+S172,47,COPD,0,2,1,Low,0
+S173,46,COPD,3,6,3,High,0
+S174,87,hypertension,0,2,1,Low,0
+S175,71,hypertension; type 2 diabetes,1,4,2,Medium,1
+S176,50,hypertension,1,3,1,Low,0
+S177,79,hypertension,0,2,1,Low,0
+S178,77,type 2 diabetes,1,4,2,Medium,1
+S179,42,type 2 diabetes; COPD,1,5,2,Medium,1
+S180,65,hypertension; type 2 diabetes; cardiac arrhythmia; heart failure,0,7,3,High,1
+S181,52,type 2 diabetes,0,1,1,Low,1
+S182,57,hypertension,0,1,1,Low,0
+S183,49,hypertension; cardiac arrhythmia,1,5,2,Medium,0
+S184,70,type 2 diabetes; heart failure,1,6,3,High,1
+S185,84,COPD,0,3,1,Low,0
+S186,56,type 2 diabetes; COPD,2,7,3,High,1
+S187,40,hypertension; type 2 diabetes,2,6,3,High,1
+S188,73,hypertension; type 2 diabetes; COPD,1,6,3,High,1
+S189,47,cardiac arrhythmia; COPD,0,4,2,Medium,0
+S190,48,hypertension,0,1,1,Low,0
+S191,64,type 2 diabetes,0,1,1,Low,1
+S192,89,type 2 diabetes; heart failure,1,7,3,High,1
+S193,74,hypertension; cardiac arrhythmia; COPD,1,7,3,High,0
+S194,80,hypertension; type 2 diabetes,0,3,1,Low,1
+S195,70,hypertension; type 2 diabetes; cardiac arrhythmia; COPD; heart failure,2,13,3,High,1
+S196,86,hypertension,0,2,1,Low,0
+S197,76,hypertension; type 2 diabetes; cardiac arrhythmia; COPD,0,7,3,High,1
+S198,84,type 2 diabetes; cardiac arrhythmia,0,4,2,Medium,1
+S199,68,hypertension,2,5,2,Medium,0
+S200,54,hypertension; heart failure,0,4,2,Medium,0
+S201,47,hypertension; cardiac arrhythmia,0,3,1,Low,0
+S202,78,hypertension; cardiac arrhythmia,0,4,2,Medium,0
+S203,47,hypertension; cardiac arrhythmia,3,7,3,High,0
+S204,73,hypertension; cardiac arrhythmia,0,3,1,Low,0
+S205,85,hypertension; type 2 diabetes,2,7,3,High,1
+S206,90,hypertension; cardiac arrhythmia; COPD,0,6,3,High,0
+S207,61,type 2 diabetes,2,5,2,Medium,1
+S208,75,type 2 diabetes,0,2,1,Low,1
+S209,72,hypertension,1,3,1,Low,0
+S210,78,cardiac arrhythmia,0,3,1,Low,0
+S211,81,hypertension; COPD,1,6,3,High,0
+S212,76,hypertension,0,2,1,Low,0
+S213,87,hypertension; type 2 diabetes,0,3,1,Low,1
+S214,66,type 2 diabetes,1,3,1,Low,1
+S215,80,hypertension; type 2 diabetes,2,7,3,High,1
+S216,58,hypertension,0,1,1,Low,0
+S217,43,hypertension,1,3,1,Low,0
+S218,53,hypertension,0,1,1,Low,0
+S219,57,type 2 diabetes,1,3,1,Low,1
+S220,61,type 2 diabetes; COPD,0,3,1,Low,1
+S221,65,hypertension,1,3,1,Low,0
+S222,65,hypertension,1,3,1,Low,0
+S223,43,type 2 diabetes,0,1,1,Low,1
+S224,54,hypertension; type 2 diabetes,1,4,2,Medium,1
+S225,84,hypertension; type 2 diabetes,0,3,1,Low,1
+S226,42,hypertension; type 2 diabetes; cardiac arrhythmia,0,4,2,Medium,1
+S227,73,hypertension,0,1,1,Low,0
+S228,42,cardiac arrhythmia,0,2,1,Low,0
+S229,62,hypertension,0,1,1,Low,0
+S230,54,COPD,0,2,1,Low,0
+S231,51,type 2 diabetes,0,1,1,Low,1
+S232,71,hypertension; type 2 diabetes,1,4,2,Medium,1
+S233,83,hypertension; COPD,0,4,2,Medium,0
+S234,86,hypertension,0,2,1,Low,0
+S235,84,heart failure,0,4,2,Medium,0
+S236,90,cardiac arrhythmia,0,3,1,Low,0
+S237,72,type 2 diabetes; cardiac arrhythmia; COPD,1,7,3,High,1
+S238,66,hypertension; type 2 diabetes; cardiac arrhythmia; heart failure,1,9,3,High,1
+S239,75,hypertension,0,2,1,Low,0
+S240,75,hypertension; type 2 diabetes; COPD,0,5,2,Medium,1

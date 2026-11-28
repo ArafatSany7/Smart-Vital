@@ -1,10 +1,14 @@
-# simulator/ (R2, R9)
+# simulator/ (R1, R2, R9)
 
-Your IoT-style sensor feed. Real hardware is not required: the brief allows readings to be simulated in software.
+Our IoT-style sensor feed, simulated in software (the brief allows this). No real patient data is used.
 
-Start from your Week 4 and Week 6 code:
-- one stream per patient, for example one reading a minute, with the five vital signs (glucose only for patients with diabetes) and each patient's risk group (R1)
-- problems built in on purpose, so you can test R9: dropouts, delayed readings, impossible values and duplicate messages
-- send readings to your API (Week 8), or publish them over MQTT (Week 6)
+| File | What it does |
+|---|---|
+| `cohort.py` | Creates patients with chronic conditions (hypertension, type 2 diabetes, cardiac arrhythmia, COPD, heart failure), age and hospital admissions, and derives each patient's **risk group** from them (R1). Each patient gets personal baselines for every vital sign |
+| `vitals.py` | Simulates one reading a minute per patient: slow natural drift, **deterioration episodes** that build up, hold and ease off (more often for higher-risk patients), the label from the points rule on the patient's true state (2% of labels flipped), and the wearable's measurement noise, rounding and **dropouts**. `TRAINING` is the setting used for the dataset; `LIVE` is a calmer setting for the live feed |
+| `faults.py` | The problems requirement 9 asks us to handle: **impossible values**, **duplicate messages**, **late messages** and **stalled feeds** |
+| `dataset.py` | Builds the training dataset: `python -m simulator.dataset` (options: `--patients`, `--minutes`, `--seed`, `--out`) |
 
-Record how it works, and its limits, in `data/DATA_CARD.md`.
+The rules shared with the rest of the system (points rule, cleaning, history features) live in `src/`. How the data is made, and its limits: `data/DATA_CARD.md`. Tests: `tests/test_simulator.py`, `tests/test_faults.py`.
+
+Next (Phase C): a publisher that streams the live feed for the dashboard's 60 patients over MQTT, with the faults switched on.

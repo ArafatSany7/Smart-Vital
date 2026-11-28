@@ -1,0 +1,28 @@
+{
+  "target": "status",
+  "labels": [
+    "Critical",
+    "Normal",
+    "Warning"
+  ],
+  "features": [
+    "risk_level",
+    "diabetic",
+    "heart_rate",
+    "spo2",
+    "systolic_bp",
+    "diastolic_bp",
+    "temperature",
+    "glucose"
+  ],
+  "example_row": {
+    "risk_level": 1.0,
+    "diabetic": 1.0,
+    "heart_rate": 59.0,
+    "spo2": 98.2,
+    "systolic_bp": 142.0,
+    "diastolic_bp": 92.0,
+    "temperature": 36.9,
+    "glucose": 154.0
+  }
+}

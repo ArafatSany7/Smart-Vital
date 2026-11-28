@@ -37,6 +37,7 @@
     "missing_now"
   ],
   "critical_threshold": 0.2,
+  "red_flags": "any single vital scoring 3 points (SpO2 below 91, systolic below 90 or above 200, glucose below 70 or above 300) makes the reading Critical, as NEWS2's single red score does",
   "history": {
     "short_window": 3,
     "long_window": 10,

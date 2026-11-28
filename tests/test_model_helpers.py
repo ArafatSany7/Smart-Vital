@@ -1,7 +1,8 @@
 import numpy as np
+import pandas as pd
 
 from src.alerting import alert_intervals, runs
-from src.model import decide
+from src.model import apply_red_flags, decide, red_flags
 
 CLASSES = ["Critical", "Normal", "Warning"]
 
@@ -40,6 +41,22 @@ def test_a_dropout_never_counts_as_recovery():
 def test_confirming_needs_consecutive_critical_readings():
     statuses = ["Critical", "Normal", "Critical", "Critical", "Normal", "Normal", "Normal"]
     assert alert_intervals(statuses, confirm=2) == [(3, 6)]
+
+
+def test_a_single_three_point_vital_is_a_red_flag():
+    frame = pd.DataFrame({"spo2": [97, 90, 97, 97, np.nan], "systolic_bp": [120, 120, 85, 120, 120],
+                          "glucose": [np.nan, np.nan, np.nan, 310, np.nan]})
+    assert list(red_flags(frame)) == [False, True, True, True, False]
+
+
+def test_two_point_vitals_alone_are_not_red_flags():
+    frame = pd.DataFrame({"spo2": [92], "systolic_bp": [175], "glucose": [230]})
+    assert not red_flags(frame).any()
+
+
+def test_a_red_flag_makes_the_reading_critical_whatever_the_model_says():
+    assert list(apply_red_flags(["Normal", "Warning", "Normal"], [True, False, False])) == ["Critical", "Warning",
+                                                                                            "Normal"]
 
 
 def test_runs_merge_short_gaps():

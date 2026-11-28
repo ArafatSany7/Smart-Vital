@@ -16,6 +16,10 @@ venv/
 .env.*
 !.env.example
 data/private/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
 
 # Node and Next.js (the dashboard/ app)
 node_modules/

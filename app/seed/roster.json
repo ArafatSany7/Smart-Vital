@@ -1,0 +1,698 @@
+{
+  "source": "dashboard/src/lib/vitals/roster.ts createRoster(42, 60)",
+  "clinicians": [
+    {
+      "id": "C01",
+      "name": "Dr Amara Okafor",
+      "role": "Consultant cardiologist",
+      "email": "amara.okafor@medlink.example"
+    },
+    {
+      "id": "C02",
+      "name": "Dr Daniel Whitfield",
+      "role": "Consultant diabetologist",
+      "email": "daniel.whitfield@medlink.example"
+    },
+    {
+      "id": "C03",
+      "name": "Priya Raman",
+      "role": "Advanced nurse practitioner",
+      "email": "priya.raman@medlink.example"
+    }
+  ],
+  "patients": [
+    {
+      "id": "P001",
+      "name": "Yusuf Gallagher",
+      "age": 63,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P002",
+      "name": "Rashid Barrow",
+      "age": 36,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P003",
+      "name": "Edith Gallagher",
+      "age": 74,
+      "risk_level": 2,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P004",
+      "name": "Kavita Gallagher",
+      "age": 46,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P005",
+      "name": "Queenie Wainwright",
+      "age": 42,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P006",
+      "name": "Winifred Joshi",
+      "age": 56,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P007",
+      "name": "Tobias Quayle",
+      "age": 55,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P008",
+      "name": "Gwen Osei",
+      "age": 42,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P009",
+      "name": "Tobias Underhill",
+      "age": 51,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P010",
+      "name": "Sunita Thackeray",
+      "age": 89,
+      "risk_level": 3,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P011",
+      "name": "Rashid Hossain",
+      "age": 43,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P012",
+      "name": "Bashir Hossain",
+      "age": 51,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P013",
+      "name": "Tobias Ellwood",
+      "age": 71,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P014",
+      "name": "Victor Barrow",
+      "age": 68,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P015",
+      "name": "Jasper Barrow",
+      "age": 48,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P016",
+      "name": "Tobias Varga",
+      "age": 66,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P017",
+      "name": "Edith Barrow",
+      "age": 72,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P018",
+      "name": "Rashid Underhill",
+      "age": 87,
+      "risk_level": 3,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P019",
+      "name": "Winifred Gallagher",
+      "age": 47,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P020",
+      "name": "Olive Adeyemi",
+      "age": 47,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P021",
+      "name": "Kavita Ramsden",
+      "age": 38,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P022",
+      "name": "Nikhil Dalton",
+      "age": 71,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P023",
+      "name": "Harold Ramsden",
+      "age": 45,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P024",
+      "name": "Mabel Underhill",
+      "age": 75,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P025",
+      "name": "Jasper Ramsden",
+      "age": 42,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P026",
+      "name": "Gwen Adeyemi",
+      "age": 69,
+      "risk_level": 3,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes",
+        "Hypertension"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P027",
+      "name": "Leon Quayle",
+      "age": 45,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P028",
+      "name": "Edith Chowdhury",
+      "age": 50,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P029",
+      "name": "Una Barrow",
+      "age": 72,
+      "risk_level": 2,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P030",
+      "name": "Piotr Quayle",
+      "age": 61,
+      "risk_level": 3,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia",
+        "Hypertension"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P031",
+      "name": "Farid Farrow",
+      "age": 75,
+      "risk_level": 3,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P032",
+      "name": "Bashir Farrow",
+      "age": 59,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P033",
+      "name": "Nikhil Yeboah",
+      "age": 53,
+      "risk_level": 2,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P034",
+      "name": "Imani Wainwright",
+      "age": 74,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia",
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P035",
+      "name": "Victor Lindqvist",
+      "age": 79,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P036",
+      "name": "Leon Farrow",
+      "age": 78,
+      "risk_level": 3,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia",
+        "Hypertension"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P037",
+      "name": "Yusuf Chowdhury",
+      "age": 63,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P038",
+      "name": "Tobias Mbeki",
+      "age": 48,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P039",
+      "name": "Leon Dalton",
+      "age": 57,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P040",
+      "name": "Yusuf Norwood",
+      "age": 59,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P041",
+      "name": "Rashid Sandhu",
+      "age": 40,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P042",
+      "name": "Sunita Osei",
+      "age": 50,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P043",
+      "name": "Queenie Ramsden",
+      "age": 41,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P044",
+      "name": "Carys Pemberton",
+      "age": 48,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P045",
+      "name": "Leon Mbeki",
+      "age": 52,
+      "risk_level": 2,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P046",
+      "name": "Winifred Thackeray",
+      "age": 56,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P047",
+      "name": "Bashir Gallagher",
+      "age": 53,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P048",
+      "name": "Jasper Ellwood",
+      "age": 62,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P049",
+      "name": "Desmond Wainwright",
+      "age": 42,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P050",
+      "name": "Farid Underhill",
+      "age": 65,
+      "risk_level": 3,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia",
+        "Hypertension"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P051",
+      "name": "Sunita Ramsden",
+      "age": 65,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P052",
+      "name": "Jasper Underhill",
+      "age": 75,
+      "risk_level": 3,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia",
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P053",
+      "name": "Kavita Ellwood",
+      "age": 37,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P054",
+      "name": "Farid Yeboah",
+      "age": 59,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P055",
+      "name": "Olive Sandhu",
+      "age": 63,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P056",
+      "name": "Desmond Ingram",
+      "age": 59,
+      "risk_level": 2,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension",
+        "Cardiac arrhythmia"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P057",
+      "name": "Carys Osei",
+      "age": 51,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    },
+    {
+      "id": "P058",
+      "name": "Imani Kowalczyk",
+      "age": 55,
+      "risk_level": 1,
+      "diabetic": false,
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinician_id": "C01"
+    },
+    {
+      "id": "P059",
+      "name": "Imani Hossain",
+      "age": 65,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C02"
+    },
+    {
+      "id": "P060",
+      "name": "Imani Thackeray",
+      "age": 36,
+      "risk_level": 1,
+      "diabetic": true,
+      "conditions": [
+        "Type 2 diabetes"
+      ],
+      "clinician_id": "C03"
+    }
+  ]
+}

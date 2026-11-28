@@ -1,0 +1,42 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2.0
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - broker-data:/mosquitto/data
+    ports:
+      - "127.0.0.1:1883:1883"
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: smartvitals-backend
+    env_file: .env
+    environment:
+      SMARTVITALS_MQTT_HOST: broker
+      SMARTVITALS_DATABASE_URL: sqlite:////srv/data/smartvitals.db
+    volumes:
+      - api-data:/srv/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - broker
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  simulator:
+    build: .
+    image: smartvitals-backend
+    command: ["python", "-m", "simulator.publish", "--broker", "broker", "--tick", "3"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  broker-data:
+  api-data:

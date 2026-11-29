@@ -55,10 +55,14 @@ function receive(feed: PatientFeed, message: Reading, at: number, historical: bo
   return result.feed;
 }
 
+export type Connection = "connecting" | "live" | "reconnecting";
+
 interface FeedState {
   patients: Record<string, PatientFeed>;
   running: boolean;
   pausedAt: number | null;
+  connection: Connection;
+  criticalThreshold: number | null;
   connect: (patientIds: string[], now: number) => void;
   tick: (now: number) => void;
   setRunning: (running: boolean, now: number) => void;
@@ -71,6 +75,8 @@ export const useFeed = create<FeedState>()((set, get) => ({
   patients: {},
   running: true,
   pausedAt: null,
+  connection: "live",
+  criticalThreshold: null,
 
   connect: (patientIds, now) => {
     sensors.clear();

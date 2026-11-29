@@ -21,7 +21,6 @@ import { TextField } from "@/components/ui/text-field";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { DEMO_PASSCODE } from "@/lib/auth/mock-auth";
 import { cn } from "@/lib/cn";
-import { getClinician } from "@/lib/data/patients";
 import { CLINICIANS } from "@/lib/vitals/roster";
 import { useSession } from "@/stores/session";
 
@@ -38,7 +37,7 @@ export function LoginScreen() {
   const router = useRouter();
   const signIn = useSession((state) => state.signIn);
   const alreadySignedIn = useSession(
-    (state) => state.hydrated && getClinician(state.clinicianId) !== null,
+    (state) => state.hydrated && state.clinician !== null,
   );
 
   const hydrated = useHydrated();
@@ -47,6 +46,7 @@ export function LoginScreen() {
   const [passcode, setPasscode] = useState("");
   const [showPasscode, setShowPasscode] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     if (alreadySignedIn) router.replace("/dashboard", { transitionTypes: FORWARD });
@@ -61,9 +61,11 @@ export function LoginScreen() {
     };
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = signIn(email, passcode);
+    setPending(true);
+    const result = await signIn(email, passcode);
+    setPending(false);
     if (!result.ok) setError(result.error);
   }
 
@@ -175,8 +177,8 @@ export function LoginScreen() {
             >
               {error}
             </p>
-            <Button type="submit" className="w-full" disabled={!hydrated}>
-              Sign in
+            <Button type="submit" className="w-full" disabled={!hydrated || pending}>
+              {pending ? "Signing in…" : "Sign in"}
             </Button>
           </form>
           <div className="tile-enter mt-10" style={enter(2)}>

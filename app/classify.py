@@ -62,9 +62,11 @@ class Classifier:
         features = add_history(mapped).iloc[[-1]][self.features]
         proba = self.model.predict_proba(features)
         flagged = bool(red_flags(mapped.iloc[[-1]])[0])
-        status = str(apply_red_flags(decide(proba, self.model.classes_, self.critical_threshold), [flagged])[0])
+        decided = decide(proba, self.model.classes_, self.critical_threshold)
+        status = str(apply_red_flags(decided, [flagged])[0])
+        method = "red_flag" if status != str(decided[0]) else "model"
         probabilities = {str(label): round(float(p), 4) for label, p in zip(self.model.classes_, proba[0])}
-        return {"status": status, "method": "model", "probabilities": probabilities, "points": points,
+        return {"status": status, "method": method, "probabilities": probabilities, "points": points,
                 "scores": scores, "red_flag": flagged}
 
 

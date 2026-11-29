@@ -2,7 +2,7 @@
 
 import { BellRing, Check, CheckCheck, OctagonAlert } from "lucide-react";
 import Link from "next/link";
-import { describeVital } from "@/components/alerts/alert-format";
+import { decisionLabel, describeVital } from "@/components/alerts/alert-format";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { alertState, type Alert } from "@/lib/vitals/alerts";
@@ -30,6 +30,7 @@ export function AlertRow({
   const state = alertState(alert);
   const escalated = state === "open" && alert.escalatedAt !== null;
   const meta = STATE_META[state];
+  const decided = decisionLabel(alert);
 
   return (
     <article
@@ -60,6 +61,7 @@ export function AlertRow({
           <p className="mt-1 text-xs text-ink-muted">
             <time dateTime={new Date(alert.startedAt).toISOString()}>{formatClock(alert.startedAt)}</time>
             {alert.readingCount > 1 ? ` · ${alert.readingCount} Critical readings` : ""}
+            {decided ? ` · ${decided === "red flag" ? "red flag (NEWS2)" : `${decided} Critical`}` : ""}
             {alert.historical || alert.carriedOver ? " · began before you signed in" : ""}
           </p>
         </div>

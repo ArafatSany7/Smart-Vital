@@ -2,6 +2,8 @@ import {
   classifyReading,
   DEFAULT_THRESHOLDS,
   type Classification,
+  type DecisionMethod,
+  type Probabilities,
   type Thresholds,
 } from "./rules";
 import type { Reading, ScoredVitalKey, Status, VitalKey } from "./types";
@@ -21,6 +23,9 @@ export interface HistoryEntry {
   rejected: VitalKey[];
   late: boolean;
   scores: Partial<Record<ScoredVitalKey, Status>>;
+  method?: DecisionMethod;
+  probabilities?: Probabilities | null;
+  receivedAt?: number;
 }
 
 export interface PatientFeed {
@@ -53,7 +58,7 @@ export function emptyFeed(): PatientFeed {
   };
 }
 
-function insertSorted(history: HistoryEntry[], entry: HistoryEntry): HistoryEntry[] {
+export function insertSorted(history: HistoryEntry[], entry: HistoryEntry): HistoryEntry[] {
   const next = [...history];
   let index = next.length;
   while (index > 0 && next[index - 1].reading.timestamp > entry.reading.timestamp) index -= 1;

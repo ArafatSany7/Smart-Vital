@@ -37,6 +37,21 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        SMARTVITALS_API_URL: http://api:8000
+    image: smartvitals-dashboard
+    environment:
+      SMARTVITALS_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   broker-data:
   api-data:

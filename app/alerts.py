@@ -23,9 +23,13 @@ def update(session, patient, reading, result, incomplete, now):
         p_critical = (result.get("probabilities") or {}).get("Critical")
         alert = Alert(patient_id=patient.id, clinician_id=patient.clinician_id, reading_id=reading.id,
                       opened_at=reading.reading_time, created_at=now, updated_at=now, vitals=json.dumps(vitals),
-                      failing=json.dumps(result["scores"]), p_critical=p_critical, state="open", normal_streak=0)
+                      failing=json.dumps(result["scores"]), method=result["method"], p_critical=p_critical,
+                      critical_readings=1, last_critical_at=reading.reading_time, state="open", normal_streak=0)
         session.add(alert)
         return "opened"
+    if status == "Critical":
+        alert.critical_readings += 1
+        alert.last_critical_at = reading.reading_time
     if status in ("Critical", "Warning"):
         alert.normal_streak = 0
     elif not incomplete:

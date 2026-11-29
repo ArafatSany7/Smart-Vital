@@ -4,12 +4,14 @@ import { Check, OctagonAlert, TriangleAlert } from "lucide-react";
 import { statusMark } from "@/components/ui/status";
 import { Tile, TileHeader } from "@/components/ui/tile";
 import { FeedHealthChip } from "@/components/vitals/feed-health";
+import { ModelVerdict } from "@/components/vitals/model-verdict";
 import { statusSurface } from "@/components/vitals/vital-tile";
 import { usePatientFeed } from "@/hooks/use-patient-feed";
 import { cn } from "@/lib/cn";
 import { formatAgo, formatClock, formatValue, VITAL_DISPLAY } from "@/lib/vitals/display";
-import { CRITICAL_POINTS } from "@/lib/vitals/rules";
+import { CRITICAL_POINTS, statusFromPoints } from "@/lib/vitals/rules";
 import type { Status } from "@/lib/vitals/types";
+import { useFeed } from "@/stores/feed";
 
 const HEADLINE: Record<Status, { label: string; Icon: typeof Check }> = {
   normal: { label: "Normal", Icon: Check },
@@ -33,6 +35,9 @@ export function ReadingStatusTile({
   const status = classification?.status ?? "normal";
   const { label, Icon } = HEADLINE[status];
   const drivers = classification?.vitals.filter((vital) => vital.points > 0) ?? [];
+  const threshold = useFeed((state) => state.criticalThreshold);
+  const byModel = classification?.method === "model" || classification?.method === "red_flag";
+  const ruleSays = HEADLINE[statusFromPoints(classification?.points ?? 0)].label;
 
   return (
     <Tile
@@ -55,9 +60,12 @@ export function ReadingStatusTile({
             </span>
           </p>
           <p className="mt-1 text-sm text-ink-muted">
-            {classification.points} point{classification.points === 1 ? "" : "s"} · Critical at{" "}
-            {CRITICAL_POINTS} or more
+            {byModel ? "Threshold rule alone: " : ""}
+            {classification.points} point{classification.points === 1 ? "" : "s"}
+            {byModel ? `, ${ruleSays}` : ` · Critical at ${CRITICAL_POINTS} or more`}
           </p>
+
+          <ModelVerdict classification={classification} threshold={threshold} dimmed={stale} />
 
           {drivers.length > 0 ? (
             <ul className="mt-4 space-y-1.5 text-sm">

@@ -79,13 +79,26 @@ def reading_out(reading):
             "points": reading.points, "scores": json.loads(reading.scores)}
 
 
-def alert_out(alert, patient=None):
+def clinician_name(session, clinician_id):
+    clinician = session.get(Clinician, clinician_id) if clinician_id else None
+    return clinician.name if clinician else None
+
+
+def alert_out(session, alert, patient=None):
+    failing = json.loads(alert.failing)
     return {"id": alert.id, "patient_id": alert.patient_id, "patient_name": patient.name if patient else None,
             "clinician_id": alert.clinician_id, "reading_id": alert.reading_id, "opened_at": iso(alert.opened_at),
-            "vitals": json.loads(alert.vitals), "failing": json.loads(alert.failing), "p_critical": alert.p_critical,
-            "state": alert.state, "acknowledged_by": alert.acknowledged_by, "acknowledged_at": iso(alert.acknowledged_at),
-            "escalated": alert.escalated_at is not None, "escalated_at": iso(alert.escalated_at),
-            "resolved_at": iso(alert.resolved_at)}
+            "created_at": iso(alert.created_at), "vitals": json.loads(alert.vitals), "failing": failing,
+            "points": sum(item["points"] for item in failing), "method": alert.method, "p_critical": alert.p_critical,
+            "critical_readings": alert.critical_readings, "last_critical_at": iso(alert.last_critical_at),
+            "state": alert.state, "acknowledged_by": alert.acknowledged_by,
+            "acknowledged_by_name": clinician_name(session, alert.acknowledged_by),
+            "acknowledged_at": iso(alert.acknowledged_at), "escalated": alert.escalated_at is not None,
+            "escalated_at": iso(alert.escalated_at), "resolved_at": iso(alert.resolved_at)}
+
+
+def handled_out(patient):
+    return {"duplicates": patient.duplicates, "late": patient.late_readings, "rejected": patient.rejected_readings}
 
 
 def create_app(settings=None):
@@ -125,7 +138,7 @@ def create_app(settings=None):
         if bridge:
             bridge.stop()
 
-    app = FastAPI(title="Smart Vitals API", version="0.3.0", lifespan=lifespan,
+    app = FastAPI(title="Smart Vitals API", version="0.4.0", lifespan=lifespan,
                   description="Ingests simulated vital signs, classifies each reading with the trained model, "
                               "stores readings and alerts, and serves the clinician dashboard. No real patient data.")
     app.state.settings, app.state.sessions, app.state.classifier, app.state.bridge = settings, sessions, classifier, bridge
@@ -179,9 +192,26 @@ def create_app(settings=None):
                 "risk_group": RISK_GROUPS[patient.risk_level], "diabetic": patient.diabetic,
                 "conditions": patient.conditions.split("; ") if patient.conditions else [],
                 "clinician_id": patient.clinician_id, "feed": feed_state(patient, now), "status": patient.last_status,
+                "last_received_at": iso(patient.last_received_at), "handled": handled_out(patient),
                 "latest": reading_out(latest) if latest else None,
-                "open_alert": alert_out(open_alert, patient) if open_alert else None,
-                "custom_thresholds": thresholds.changed(custom)}
+                "open_alert": alert_out(session, open_alert, patient) if open_alert else None,
+                "custom_thresholds": thresholds.changed(custom), "limits": thresholds.effective(custom),
+                "thresholds_updated_by_name": clinician_name(session, patient.thresholds_updated_by),
+                "thresholds_updated_at": iso(patient.thresholds_updated_at)}
+
+    def summary_out(patient, now):
+        return {"id": patient.id, "feed": feed_state(patient, now), "status": patient.last_status,
+                "last_received_at": iso(patient.last_received_at), "handled": handled_out(patient)}
+
+    def my_patients(session, clinician):
+        return session.scalars(select(Patient).where(Patient.clinician_id == clinician.id)
+                               .order_by(Patient.risk_level.desc(), Patient.id)).all()
+
+    def my_open_alerts(session, clinician):
+        rows = session.execute(select(Alert, Patient).join(Patient, Patient.id == Alert.patient_id)
+                               .where(Patient.clinician_id == clinician.id, Alert.state == "open")
+                               .order_by(Alert.opened_at.desc())).all()
+        return [alert_out(session, a, p) for a, p in rows]
 
     def thresholds_out(session, patient):
         custom = thresholds.load(patient.thresholds)
@@ -189,6 +219,7 @@ def create_app(settings=None):
                                   .order_by(ThresholdChange.changed_at.desc()).limit(10)).all()
         return {"patient_id": patient.id, "limits": thresholds.effective(custom), "defaults": thresholds.DEFAULT_LIMITS,
                 "changed": thresholds.changed(custom), "updated_by": patient.thresholds_updated_by,
+                "updated_by_name": clinician_name(session, patient.thresholds_updated_by),
                 "updated_at": iso(patient.thresholds_updated_at),
                 "history": [{"clinician_id": c.clinician_id, "changed_at": iso(c.changed_at),
                              "before": json.loads(c.before), "after": json.loads(c.after)} for c in changes]}
@@ -230,8 +261,7 @@ def create_app(settings=None):
     @app.get("/patients")
     def patient_list(clinician=Depends(current_clinician), session=Depends(get_session)):
         now = now_utc()
-        mine = session.scalars(select(Patient).where(Patient.clinician_id == clinician.id)
-                               .order_by(Patient.risk_level.desc(), Patient.id)).all()
+        mine = my_patients(session, clinician)
         open_alerts = {a.patient_id: a for a in session.scalars(
             select(Alert).join(Patient, Patient.id == Alert.patient_id)
             .where(Patient.clinician_id == clinician.id, Alert.state == "open")).all()}
@@ -258,7 +288,7 @@ def create_app(settings=None):
         patient = own_patient(session, clinician, patient_id, "view alerts")
         rows = session.scalars(select(Alert).where(Alert.patient_id == patient_id)
                                .order_by(Alert.opened_at.desc()).limit(100)).all()
-        return [alert_out(a, patient) for a in rows]
+        return [alert_out(session, a, patient) for a in rows]
 
     @app.get("/alerts")
     def alert_list(state: str | None = Query(None, pattern="^(open|resolved)$"), limit: int = Query(100, ge=1, le=500),
@@ -268,7 +298,7 @@ def create_app(settings=None):
         if state:
             query = query.where(Alert.state == state)
         rows = session.execute(query.order_by(Alert.opened_at.desc()).limit(limit)).all()
-        return [alert_out(a, p) for a, p in rows]
+        return [alert_out(session, a, p) for a, p in rows]
 
     @app.post("/alerts/{alert_id}/acknowledge")
     def acknowledge(alert_id: int, clinician=Depends(current_clinician), session=Depends(get_session)):
@@ -278,7 +308,7 @@ def create_app(settings=None):
         record(session, clinician.id, patient.id if patient else None, "acknowledge alert", allowed)
         if not allowed:
             raise HTTPException(403, "This alert is not for one of your patients")
-        return alert_out(alerts.acknowledge(session, alert, clinician.id, now_utc()), patient)
+        return alert_out(session, alerts.acknowledge(session, alert, clinician.id, now_utc()), patient)
 
     @app.get("/patients/{patient_id}/thresholds")
     def get_thresholds(patient_id: str, clinician=Depends(current_clinician), session=Depends(get_session)):
@@ -335,12 +365,29 @@ def create_app(settings=None):
     @app.get("/feed")
     def feed(after: int = Query(0, ge=0), limit: int = Query(500, ge=1, le=2000),
              clinician=Depends(current_clinician), session=Depends(get_session)):
+        now = now_utc()
         rows = session.scalars(select(Reading).join(Patient, Patient.id == Reading.patient_id)
                                .where(Patient.clinician_id == clinician.id, Reading.id > after)
                                .order_by(Reading.id).limit(limit)).all()
-        open_alerts = session.execute(select(Alert, Patient).join(Patient, Patient.id == Alert.patient_id)
-                                      .where(Patient.clinician_id == clinician.id, Alert.state == "open")).all()
-        return {"cursor": rows[-1].id if rows else after, "readings": [reading_out(r) for r in rows],
-                "open_alerts": [alert_out(a, p) for a, p in open_alerts]}
+        return {"server_time": iso(now), "cursor": rows[-1].id if rows else after,
+                "readings": [reading_out(r) for r in rows], "open_alerts": my_open_alerts(session, clinician),
+                "patients": [summary_out(p, now) for p in my_patients(session, clinician)]}
+
+    @app.get("/feed/recent")
+    def feed_recent(per_patient: int = Query(200, ge=1, le=600), clinician=Depends(current_clinician),
+                    session=Depends(get_session)):
+        now = now_utc()
+        cursor = session.scalar(select(func.max(Reading.id))) or 0
+        ranked = (select(Reading.id, func.row_number().over(partition_by=Reading.patient_id,
+                                                            order_by=Reading.reading_time.desc()).label("rank"))
+                  .join(Patient, Patient.id == Reading.patient_id)
+                  .where(Patient.clinician_id == clinician.id, Reading.id <= cursor).subquery())
+        rows = session.scalars(select(Reading).join(ranked, ranked.c.id == Reading.id)
+                               .where(ranked.c.rank <= per_patient)
+                               .order_by(Reading.patient_id, Reading.reading_time)).all()
+        record(session, clinician.id, None, "load recent readings", True)
+        return {"server_time": iso(now), "cursor": cursor, "readings": [reading_out(r) for r in rows],
+                "open_alerts": my_open_alerts(session, clinician),
+                "patients": [summary_out(p, now) for p in my_patients(session, clinician)]}
 
     return app

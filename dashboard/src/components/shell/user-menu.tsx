@@ -53,7 +53,7 @@ export function UserMenu() {
             <Menu.Separator className="mx-1.5 mb-1.5 h-px bg-line" />
             <Menu.Item
               onClick={() => {
-                signOut();
+                void signOut();
                 router.replace("/login", { transitionTypes: BACK });
               }}
               className="flex h-10 cursor-pointer items-center gap-2.5 rounded-xl px-3 text-sm text-ink outline-none data-[highlighted]:bg-inset"

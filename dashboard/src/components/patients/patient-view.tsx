@@ -18,7 +18,6 @@ import { Tile } from "@/components/ui/tile";
 import { ReadingStatusTile } from "@/components/vitals/reading-status-tile";
 import { VitalTile } from "@/components/vitals/vital-tile";
 import { useCaseload } from "@/hooks/use-caseload";
-import { findPatientFor } from "@/lib/data/patients";
 import { formatClock, VITAL_DISPLAY } from "@/lib/vitals/display";
 import { changedVitals } from "@/lib/vitals/threshold-editor";
 import { RISK_LABEL } from "@/lib/vitals/types";
@@ -60,11 +59,19 @@ function PatientUnavailable() {
 }
 
 export function PatientView({ patientId }: { patientId: string }) {
-  const { clinician } = useCaseload();
+  const { clinician, patients, loading } = useCaseload();
   if (!clinician) return null;
 
-  const patient = findPatientFor(clinician.id, patientId);
-  if (!patient) return <PatientUnavailable />;
+  const patient = patients.find((candidate) => candidate.id === patientId) ?? null;
+  if (!patient) {
+    return loading ? (
+      <p className="py-20 text-center text-sm text-ink-muted" aria-busy="true">
+        Loading your patients…
+      </p>
+    ) : (
+      <PatientUnavailable />
+    );
+  }
 
   return (
     <div

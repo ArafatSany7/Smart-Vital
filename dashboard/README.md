@@ -2,7 +2,12 @@
 
 The clinician-facing part of Smart Vitals. A clinician signs in, sees only the patients assigned to them, watches each patient's vital signs update live, is alerted when a reading is Critical, reviews trends and history, and sets alert thresholds per patient.
 
-All data is simulated in the browser. No real patient data is used at any stage.
+It runs in one of two modes:
+
+- **Connected (the normal set-up).** Every sign-in, patient list, reading, model verdict, alert and threshold comes from the Smart Vitals API (`app/`). The dashboard's own server (`src/app/api/[...path]/route.ts`) sits between the browser and the API: it keeps the sign-in token in an httpOnly cookie and forwards only the clinician routes it allows (ADR 6).
+- **Demonstration only.** With no API address set, the dashboard simulates its patients in the browser and scores them with the points rule. This is a fallback for the live demo, not a secure system.
+
+No real patient data is used at any stage.
 
 ## Run it
 
@@ -11,8 +16,11 @@ Requires Node.js 20 or later.
 ```bash
 cd dashboard
 npm install
+copy .env.example .env.local   # once, for connected mode; on macOS or Linux: cp
 npm run dev
 ```
+
+`.env.local` holds `SMARTVITALS_API_URL=http://127.0.0.1:8000`; start the broker, API and simulator first (`app/README.md`). Leave `.env.local` out for demonstration mode. Restart `npm run dev` after changing it: the mode is fixed when the server starts.
 
 Open http://localhost:3000 for the landing page, which explains the system with a scroll-driven 3D story. Choose **Sign in** and use a demo account. The login screen lists them and fills the form for you. The dashboard itself is at `/dashboard`.
 
@@ -152,9 +160,9 @@ The logic that decides anything clinical (scoring, validation, alert episodes, t
 
 ## Limitations
 
-- **Sign-in is a mock.** The passcode is in the source and the patient filter runs in the browser. It shows the intended behaviour; real access control must be enforced by the API (`app/`).
-- **The points rule stands in for the trained model.** The dashboard scores readings itself. `lib/data/patients.ts` and `stores/feed.ts` are the places to connect the API once it classifies readings.
-- **Nothing is stored on a server.** History covers the last 30 minutes and resets on reload. Thresholds are kept in the browser's local storage.
+- **Demonstration mode is not secure.** Its sign-in is a mock, the patient filter runs in the browser, it scores with the points rule rather than the model, and its history resets on reload. Connected mode has none of these limits.
+- **Connected mode polls.** The dashboard asks for new readings once a second, so a reading appears up to a second after the API stores it. Server-sent events would remove that wait at larger scale.
+- **One dashboard window loads 200 readings per patient** (about 10 minutes at the demo rate). Older history stays in the API.
 - **The feed is faster than real life.** One reading every 3 seconds stands in for one a minute, and deteriorations are more frequent than in practice so that a short demonstration contains some.
 - **The live feed is calmer than the notebook's data.** The notebook makes each reading independently unwell 16 to 36% of the time, which suits training data but would raise an alert every few seconds on a dashboard. The live feed uses lower noise, steady personal baselines and rare, sustained deteriorations instead. The vital signs and the points rule are unchanged.
 - **The rule has gaps.** For example, a heart rate of 24 scores only 2 points, so it is a Warning unless another vital also scores.

@@ -1,11 +1,12 @@
 from datetime import datetime, timedelta
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app.config import ROOT, load_settings
-from app.db import AccessLog, Alert, Reading
+from app.db import AccessLog, Alert, Reading, make_engine, make_sessions
 from app.main import create_app
 
 START = datetime(2026, 11, 28, 9, 0, 0)
@@ -259,3 +260,86 @@ def test_the_simulate_button_needs_the_sensor_feed(client):
     headers = sign_in(client)
     assert client.post("/patients/P001/deteriorate", headers=headers).status_code == 503
     assert client.post("/patients/P002/deteriorate", headers=headers).status_code == 403
+
+
+class CalmModel:
+    classes_ = np.array(["Critical", "Normal", "Warning"])
+
+    def predict_proba(self, features):
+        return np.array([[0.02, 0.95, 0.03]] * len(features))
+
+
+def test_a_red_flag_overrules_a_calm_model_and_says_so(client):
+    client.app.state.classifier.model = CalmModel()
+    for minute in range(4):
+        send(client, "P001", minute, NORMAL)
+    flagged = send(client, "P001", 4, {**NORMAL, "spo2": 86})
+    assert flagged["status"] == "Critical" and flagged["alert"] == "opened"
+    headers = sign_in(client)
+    readings = client.get("/patients/P001/readings", headers=headers).json()
+    assert [r["method"] for r in readings[-2:]] == ["model", "red_flag"]
+    assert readings[-1]["probabilities"]["Critical"] == 0.02
+    alert = open_alerts(client, headers)[0]
+    assert alert["method"] == "red_flag" and alert["p_critical"] == 0.02
+
+
+def test_an_alert_counts_its_critical_readings_and_names_who_acknowledged_it(client):
+    headers = sign_in(client, "C01")
+    for minute in range(4):
+        send(client, "P001", minute, CRITICAL)
+    alert = open_alerts(client, headers)[0]
+    assert alert["critical_readings"] == 4 and alert["points"] >= 3
+    assert alert["last_critical_at"].startswith((START + timedelta(minutes=3)).isoformat())
+    done = client.post(f"/alerts/{alert['id']}/acknowledge", headers=headers).json()
+    assert done["acknowledged_by_name"] == "Dr Amara Okafor"
+
+
+def test_the_dashboard_sees_how_many_duplicate_late_and_impossible_readings_were_handled(client):
+    headers = sign_in(client)
+    for minute in [0, 1, 3]:
+        send(client, "P001", minute, NORMAL)
+    send(client, "P001", 3, NORMAL, message_id="P001-3")
+    send(client, "P001", 2, NORMAL, message_id="P001-late")
+    send(client, "P001", 4, {**NORMAL, "spo2": 127})
+    handled = client.get("/patients/P001", headers=headers).json()["handled"]
+    assert handled == {"duplicates": 1, "late": 1, "rejected": 1}
+    summary = {p["id"]: p for p in client.get("/feed", headers=headers).json()["patients"]}
+    assert summary["P001"]["handled"] == handled and summary["P001"]["feed"] == "live"
+
+
+def test_recent_readings_load_each_patient_and_the_feed_carries_on_from_there(client):
+    headers = sign_in(client, "C01")
+    for minute in range(6):
+        for patient in ["P001", "P002", "P004"]:
+            send(client, patient, minute, NORMAL)
+    recent = client.get("/feed/recent", params={"per_patient": 4}, headers=headers).json()
+    times = {}
+    for reading in recent["readings"]:
+        times.setdefault(reading["patient_id"], []).append(reading["reading_time"])
+    assert set(times) == {"P001", "P004"}
+    assert all(len(found) == 4 and found == sorted(found) for found in times.values())
+    assert times["P001"][-1].startswith((START + timedelta(minutes=5)).isoformat())
+    assert recent["server_time"].endswith("Z") and len(recent["patients"]) == 20
+    send(client, "P001", 6, NORMAL)
+    send(client, "P002", 6, NORMAL)
+    after = client.get("/feed", params={"after": recent["cursor"]}, headers=headers).json()
+    assert [r["patient_id"] for r in after["readings"]] == ["P001"]
+
+
+def test_the_patient_list_carries_each_patients_limits_and_who_changed_them(client):
+    headers = sign_in(client, "C01")
+    copd = {"spo2": {"severe_low": 87, "mild_low": 90}}
+    client.put("/patients/P001/thresholds", json={"limits": copd}, headers=headers)
+    patients = {p["id"]: p for p in client.get("/patients", headers=headers).json()}
+    assert patients["P001"]["limits"]["spo2"] == {"severe_low": 87.0, "mild_low": 90.0}
+    assert patients["P001"]["thresholds_updated_by_name"] == "Dr Amara Okafor"
+    assert patients["P004"]["limits"]["spo2"] == {"severe_low": 91, "mild_low": 94}
+    assert patients["P004"]["thresholds_updated_by_name"] is None
+
+
+def test_an_old_database_is_refused_with_a_clear_message(tmp_path):
+    engine = make_engine(f"sqlite:///{(tmp_path / 'old.db').as_posix()}")
+    with engine.begin() as connection:
+        connection.exec_driver_sql("CREATE TABLE patients (id VARCHAR(8) PRIMARY KEY)")
+    with pytest.raises(RuntimeError, match="older version"):
+        make_sessions(engine)

@@ -67,7 +67,7 @@
   <g>
     <rect x="480" y="640" width="260" height="110" rx="16" fill="#DCEBE1" stroke="#1F5A40" stroke-width="3"/>
     <text x="610" y="684" font-size="23" font-weight="600" fill="#1C1916" text-anchor="middle">Clinician dashboard</text>
-    <text x="610" y="716" font-size="17" fill="#1F5A40" text-anchor="middle">Next.js, built (R8, R10)</text>
+    <text x="610" y="716" font-size="17" fill="#1F5A40" text-anchor="middle">Next.js, its server holds sign-in</text>
   </g>
 
   <g fill="none" stroke="#6B6157" stroke-width="2.5">
@@ -79,14 +79,12 @@
     <path d="M1325 540V632" marker-end="url(#arrow)"/>
     <path d="M230 375V572" marker-end="url(#arrow)"/>
   </g>
-  <path d="M975 540V695H748" fill="none" stroke="#1F5A40" stroke-width="2.5" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+  <path d="M975 540V695H748" fill="none" stroke="#1F5A40" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
   <text x="1340" y="600" font-size="16" fill="#5B5249">store</text>
   <text x="245" y="480" font-size="16" fill="#5B5249">same reading</text>
-  <text x="990" y="620" font-size="16" fill="#1F5A40">REST, Phase D</text>
+  <text x="990" y="620" font-size="16" fill="#1F5A40">REST, polled every 1 s</text>
 
   <rect x="60" y="836" width="22" height="22" rx="4" fill="#FBF8F2" stroke="#6B6157" stroke-width="2"/>
   <text x="94" y="854" font-size="18" fill="#1C1916">Built and tested</text>
-  <line x1="250" y1="847" x2="300" y2="847" stroke="#1F5A40" stroke-width="2.5" stroke-dasharray="9 7"/>
-  <text x="312" y="854" font-size="18" fill="#1C1916">To connect in Phase D</text>
-  <text x="560" y="854" font-size="18" fill="#5B5249">No real patient data at any stage; only pseudonymous IDs and vitals travel over MQTT (R7).</text>
+  <text x="280" y="854" font-size="18" fill="#5B5249">No real patient data at any stage; only pseudonymous IDs and vitals travel over MQTT (R7).</text>
 </svg>

@@ -15,7 +15,6 @@ import { SceneStage } from "@/components/landing/scene-stage";
 import { FORWARD } from "@/components/page-transition";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
-import { getClinician } from "@/lib/data/patients";
 import { useSession } from "@/stores/session";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -312,7 +311,7 @@ export function LandingPage() {
   const story = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: story, offset: ["start start", "end end"] });
   const sceneOpacity = useTransform(scrollYProgress, [0.93, 1], [1, 0]);
-  const signedIn = useSession((state) => state.hydrated && getClinician(state.clinicianId) !== null);
+  const signedIn = useSession((state) => state.hydrated && state.clinician !== null);
 
   return (
     <div className="landing min-h-dvh overflow-x-clip">

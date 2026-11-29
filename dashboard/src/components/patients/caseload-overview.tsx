@@ -173,7 +173,7 @@ function PatientCard({ patient, index }: { patient: Patient; index: number }) {
 }
 
 export function CaseloadOverview() {
-  const { clinician, patients, groups } = useCaseload();
+  const { clinician, patients, groups, loading } = useCaseload();
   const counts = useCaseloadNow(patients);
   if (!clinician) return null;
 
@@ -185,8 +185,9 @@ export function CaseloadOverview() {
           Your patients
         </h1>
         <p className="mt-3 max-w-xl text-base text-ink-muted">
-          {patients.length} patients are assigned to {clinician.name}. You see
-          only these.
+          {loading
+            ? "Loading your patients from the Smart Vitals service…"
+            : `${patients.length} patients are assigned to ${clinician.name}. You see only these.`}
         </p>
       </header>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

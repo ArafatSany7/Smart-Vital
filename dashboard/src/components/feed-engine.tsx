@@ -2,9 +2,12 @@
 
 import { useEffect } from "react";
 import { useCaseload } from "@/hooks/use-caseload";
+import { startApiFeed } from "@/lib/api/engine";
+import { USES_API } from "@/lib/mode";
 import { FEED_INTERVAL_MS, useFeed } from "@/stores/feed";
+import { useSession } from "@/stores/session";
 
-export function FeedEngine() {
+function SimulatedFeed() {
   const { patients } = useCaseload();
   const key = patients.map((patient) => patient.id).join(",");
 
@@ -20,4 +23,19 @@ export function FeedEngine() {
   }, [key]);
 
   return null;
+}
+
+function ServiceFeed() {
+  const clinicianId = useSession((state) => (state.hydrated ? (state.clinician?.id ?? null) : null));
+
+  useEffect(() => {
+    if (!clinicianId) return;
+    return startApiFeed();
+  }, [clinicianId]);
+
+  return null;
+}
+
+export function FeedEngine() {
+  return USES_API ? <ServiceFeed /> : <SimulatedFeed />;
 }

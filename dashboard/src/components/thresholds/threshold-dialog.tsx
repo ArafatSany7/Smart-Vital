@@ -1,39 +1,21 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { ThresholdSlider } from "@/components/thresholds/threshold-slider";
 import { Button, button } from "@/components/ui/button";
+import { showNotice } from "@/components/ui/notice";
 import { useCaseload } from "@/hooks/use-caseload";
+import { saveThresholds } from "@/lib/api/actions";
 import { cn } from "@/lib/cn";
+import { USES_API } from "@/lib/mode";
 import { formatClock } from "@/lib/vitals/display";
 import { DEFAULT_THRESHOLDS, type Thresholds } from "@/lib/vitals/rules";
 import { isValidLimits, sameLimits } from "@/lib/vitals/threshold-editor";
 import type { Patient, ScoredVitalKey } from "@/lib/vitals/types";
 import { useFeed } from "@/stores/feed";
 import { useThresholdOverride, useThresholdStore, usePatientThresholds } from "@/stores/thresholds";
-
-function SavedToast({ text, onClose }: { text: string; onClose: () => void }) {
-  return (
-    <div
-      role="status"
-      className="flex w-[min(380px,calc(100vw-2rem))] items-center gap-3 glass-pop rounded-2xl border border-line px-4 py-3 text-sm text-ink"
-    >
-      <Check className="size-4 text-accent" aria-hidden="true" />
-      <span className="flex-1">{text}</span>
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close"
-        className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-ink-subtle hover:bg-inset hover:text-ink"
-      >
-        <X className="size-4" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
 
 export function ThresholdDialog({ patient }: { patient: Patient }) {
   const { clinician } = useCaseload();
@@ -43,6 +25,8 @@ export function ThresholdDialog({ patient }: { patient: Patient }) {
   const reclassify = useFeed((state) => state.reclassify);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Thresholds>(current);
+  const [saving, setSaving] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
 
   const vitals: ScoredVitalKey[] = [
     "heartRate",
@@ -55,26 +39,32 @@ export function ThresholdDialog({ patient }: { patient: Patient }) {
   const valid = vitals.every((vital) => isValidLimits(vital, draft[vital]));
   const allDefault = vitals.every((vital) => sameLimits(draft[vital], DEFAULT_THRESHOLDS[vital]));
 
-  function handleSave() {
-    save(patient.id, draft, clinician?.name ?? "Unknown", Date.now());
-    reclassify(patient.id);
+  async function handleSave() {
+    if (USES_API) {
+      setSaving(true);
+      setProblem(null);
+      const result = await saveThresholds(patient.id, draft, vitals);
+      setSaving(false);
+      if (!result.ok) {
+        setProblem(result.error);
+        return;
+      }
+    } else {
+      save(patient.id, draft, clinician?.name ?? "Unknown", Date.now());
+      reclassify(patient.id);
+    }
     setOpen(false);
-    toast.custom(
-      (id) => (
-        <SavedToast
-          text={`Thresholds saved for ${patient.id}. New readings use them now.`}
-          onClose={() => toast.dismiss(id)}
-        />
-      ),
-      { duration: 4000 },
-    );
+    showNotice(`Thresholds saved for ${patient.id}. New readings use them now.`);
   }
 
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) setDraft(current);
+        if (next) {
+          setDraft(current);
+          setProblem(null);
+        }
         setOpen(next);
       }}
     >
@@ -136,6 +126,11 @@ export function ThresholdDialog({ patient }: { patient: Patient }) {
             ))}
           </div>
 
+          {problem ? (
+            <p role="alert" className="border-t border-line px-5 pt-3 text-sm text-critical">
+              Not saved: {problem}
+            </p>
+          ) : null}
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
             <Button
               intent="ghost"
@@ -147,8 +142,8 @@ export function ThresholdDialog({ patient }: { patient: Patient }) {
             </Button>
             <div className="flex gap-2">
               <Dialog.Close className={button({ intent: "secondary", size: "sm" })}>Cancel</Dialog.Close>
-              <Button size="sm" disabled={!dirty || !valid} onClick={handleSave}>
-                Save thresholds
+              <Button size="sm" disabled={!dirty || !valid || saving} onClick={() => void handleSave()}>
+                {saving ? "Saving…" : "Save thresholds"}
               </Button>
             </div>
           </footer>

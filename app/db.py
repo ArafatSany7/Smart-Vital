@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import (Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint,
-                        create_engine, event)
+                        create_engine, event, inspect)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -33,6 +33,9 @@ class Patient(Base):
     thresholds: Mapped[str | None] = mapped_column(Text, nullable=True)
     thresholds_updated_by: Mapped[str | None] = mapped_column(String(8), nullable=True)
     thresholds_updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    duplicates: Mapped[int] = mapped_column(Integer, default=0)
+    late_readings: Mapped[int] = mapped_column(Integer, default=0)
+    rejected_readings: Mapped[int] = mapped_column(Integer, default=0)
 
 
 class Reading(Base):
@@ -72,7 +75,10 @@ class Alert(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime)
     vitals: Mapped[str] = mapped_column(Text)
     failing: Mapped[str] = mapped_column(Text)
+    method: Mapped[str] = mapped_column(String(10), default="model")
     p_critical: Mapped[float | None] = mapped_column(Float, nullable=True)
+    critical_readings: Mapped[int] = mapped_column(Integer, default=1)
+    last_critical_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     state: Mapped[str] = mapped_column(String(10), index=True)
     normal_streak: Mapped[int] = mapped_column(Integer, default=0)
     acknowledged_by: Mapped[str | None] = mapped_column(String(8), nullable=True)
@@ -125,4 +131,10 @@ def make_engine(url):
 
 def make_sessions(engine):
     Base.metadata.create_all(engine)
+    found = inspect(engine)
+    for table in Base.metadata.sorted_tables:
+        missing = {column.name for column in table.columns} - {column["name"] for column in found.get_columns(table.name)}
+        if missing:
+            raise RuntimeError(f"The database was made by an older version of Smart Vitals ({table.name} has no "
+                               f"{', '.join(sorted(missing))}). Delete the database file and start again.")
     return sessionmaker(bind=engine, expire_on_commit=False)

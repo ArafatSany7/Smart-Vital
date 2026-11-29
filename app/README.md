@@ -28,7 +28,8 @@ Then open **http://localhost:8000/docs**: interactive documentation for every en
 | `GET /patients/{id}/alerts`, `GET /alerts?state=open` | Alert history and open alerts | R4, R6 |
 | `POST /alerts/{id}/acknowledge` | Records who acknowledged it and when | R4 |
 | `GET`, `PUT`, `DELETE /patients/{id}/thresholds` | Per-patient alert thresholds, with an audit trail | R10 |
-| `GET /feed?after=<cursor>` | New readings for your patients since the last call, and the open alerts (for the dashboard) | R2 |
+| `GET /feed/recent?per_patient=200` | Each of your patients' latest readings and a cursor, so the dashboard can start | R2, R6 |
+| `GET /feed?after=<cursor>` | New readings for your patients since the cursor, the open alerts, and each patient's feed state and counts of duplicates, late and rejected readings (polled every second by the dashboard) | R2, R9 |
 | `POST /patients/{id}/deteriorate` | Demo only: tells the patient's simulated device to deteriorate | |
 | `POST /readings` | Ingest a reading over HTTP (needs `X-Device-Key`) | R2 |
 | `GET /health` | Model loaded, broker connected, message counts | |
@@ -37,7 +38,7 @@ Then open **http://localhost:8000/docs**: interactive documentation for every en
 1. **Validate** the message: patient ID, time and numbers. An unknown patient or a broken message is refused.
 2. **Ignore duplicates** with the same message ID, or the same patient and time (MQTT QoS 1 can deliver twice).
 3. **Reject impossible values** (`src/cleaning.py`, the same limits as the dashboard): they are stored as missing and listed as rejected.
-4. **Classify** (`classify.py`): the patient's last 10 readings and this one are put on the default scale using the patient's own thresholds. The model's history features are built, and the decision applies the 0.2 Critical threshold and the NEWS2-style red flags (`src/model.py`). The vitals that scored points are kept as the explanation.
+4. **Classify** (`classify.py`): the patient's last 10 readings and this one are put on the default scale using the patient's own thresholds. The model's history features are built, and the decision applies the 0.2 Critical threshold and the NEWS2-style red flags (`src/model.py`). The vitals that scored points are kept as the explanation, and the reading records who decided: `model`, or `red_flag` when a red flag overruled the model.
 5. **Late readings** (older than the patient's latest) are filed in time order but never change the latest status or raise an alert.
 6. **Alerts** (`alerts.py`): a Critical reading opens one alert for the episode, with patient ID, assigned clinician, time, the vitals and the vitals that failed. The alert resolves after 3 Normal readings in a row; a Warning resets the count, and a reading with a missing vital never counts as recovery. An alert nobody acknowledges is escalated after 45 seconds (`SMARTVITALS_ESCALATE_AFTER_SECONDS`).
 
@@ -48,3 +49,5 @@ The model was trained with the default limits. When a clinician changes a patien
 `SMARTVITALS_DEMO_PASSWORD` (required on first start), `SMARTVITALS_DEVICE_KEY`, `SMARTVITALS_MQTT_HOST`, `SMARTVITALS_MQTT_PORT`, `SMARTVITALS_DATABASE_URL` (default `sqlite:///data/smartvitals.db`), `SMARTVITALS_ESCALATE_AFTER_SECONDS`, `SMARTVITALS_ALLOWED_ORIGINS` (the dashboard's address, for CORS).
 
 Tests: `tests/test_api.py` (23 tests through the real HTTP interface with the real model). Decisions: ADR 4 (architecture), ADR 5 (access control).
+
+The database is created on first start. If a newer version adds columns, the API refuses to start with an older database and says so: delete `data/smartvitals.db` (it holds only simulated data) and start again.

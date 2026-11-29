@@ -12,11 +12,11 @@ No real patient data is used at any stage.
 ## Architecture
 ![Architecture](docs/architecture.png)
 
-Readings come from simulated wearables on the patient side (the edge) and travel over MQTT to the API in the cloud. There they are validated, classified by the trained model, stored per patient and turned into alerts for the assigned clinician. A light rule on each device keeps warning, and buffers its readings, when the cloud cannot be reached. The broker, the API and the simulator run as containers with Docker Compose. Key decisions: [`docs/adr/`](docs/adr/) (ADR 4: architecture, ADR 5: access control).
+Readings come from simulated wearables on the patient side (the edge) and travel over MQTT to the API in the cloud. There they are validated, classified by the trained model, stored per patient and turned into alerts for the assigned clinician. A light rule on each device keeps warning, and buffers its readings, when the cloud cannot be reached. The clinician dashboard reaches the API through its own small server, which keeps the sign-in token in an httpOnly cookie and fetches new readings every second. The broker, the API, the simulator and the dashboard run as containers with Docker Compose. Key decisions: [`docs/adr/`](docs/adr/) (ADR 4: architecture, ADR 5: access control, ADR 6: how the dashboard connects).
 
-**Current status (28 November 2026):**
-- **Built and tested:** the clinician dashboard, the simulator, the trained model, and the backend (MQTT feed, API, database, alerts and access control).
-- **In progress:** connecting the dashboard to the API, and running the containers once Docker is available.
+**Current status (29 November 2026):**
+- **Built, connected and tested:** the simulator, the trained model, the backend (MQTT feed, API, database, alerts and access control) and the clinician dashboard, which now shows the API's live readings, the model's verdict and confidence, and its alerts.
+- **To do:** running the containers once Docker is available, screenshots, the ethics and security write-up, and the report.
 
 ## How the requirements are met
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).
@@ -47,11 +47,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000, choose **Sign in** and pick a demo account (passcode `medlink-demo`). Full details, demo accounts and the dashboard's own tests: [`dashboard/README.md`](dashboard/README.md).
+Start the backend first (below), and copy `dashboard/.env.example` to `dashboard/.env.local` once so the dashboard connects to the API. Open http://localhost:3000, choose **Sign in** and pick a demo account (passcode `medlink-demo`). Without `.env.local` the dashboard runs a browser-only demonstration instead. Full details, demo accounts and the dashboard's own tests: [`dashboard/README.md`](dashboard/README.md).
 
 ```bash
 cd dashboard
-npm test         # 113 unit tests (Vitest)
+npm test         # 129 unit tests (Vitest)
 ```
 
 ### The simulator, model and tests (Python)
@@ -61,14 +61,14 @@ Requires Python 3.12.
 python -m venv .venv
 .venv\Scripts\activate          # Windows; on macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest                          # 123 tests, including 23 API tests
+pytest                          # 129 tests, including 29 API tests
 ```
 
 ### The backend: MQTT broker, API and simulated wearables
 Copy `.env.example` to `.env` once (it holds the demo password and the device key; git ignores `.env`). Then either:
 
 ```bash
-docker compose up --build       # Mosquitto broker, API and simulator in containers
+docker compose up --build       # broker, API, simulator and dashboard (http://localhost:3000)
 ```
 
 or, without Docker, in three terminals with the virtual environment active:
@@ -91,7 +91,7 @@ jupyter nbconvert --to notebook --execute --inplace 02_model_comparison.ipynb
 ```
 
 ## Assumptions and limitations
-See [`docs/assumptions.md`](docs/assumptions.md). The dashboard's current limitations (mock sign-in, history kept in the browser, the points rule standing in for the model) are listed in [`dashboard/README.md`](dashboard/README.md#limitations).
+See [`docs/assumptions.md`](docs/assumptions.md). The dashboard's limitations are listed in [`dashboard/README.md`](dashboard/README.md#limitations).
 
 ## Use of AI tools
 [To be written by the student: where and how AI assistants were used, following the university's regulations.]

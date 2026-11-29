@@ -1,7 +1,7 @@
 "use client";
 
 import { BellRing, OctagonAlert, X } from "lucide-react";
-import { describeVital } from "@/components/alerts/alert-format";
+import { decisionLabel, describeVital } from "@/components/alerts/alert-format";
 import { button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import type { Alert } from "@/lib/vitals/alerts";
@@ -26,6 +26,7 @@ export function AlertToastCard({
   onClose: () => void;
 }) {
   const escalated = alert.escalatedAt !== null;
+  const decided = decisionLabel(alert);
 
   return (
     <div
@@ -41,7 +42,9 @@ export function AlertToastCard({
           ) : (
             <OctagonAlert className="size-3.5 shrink-0" aria-hidden="true" />
           )}
-          <span className="truncate">{escalated ? "Critical · not acknowledged" : "Critical"}</span>
+          <span className="truncate">
+            {escalated ? "Critical · not acknowledged" : decided ? `Critical · ${decided}` : "Critical"}
+          </span>
         </p>
         <time
           dateTime={new Date(alert.startedAt).toISOString()}

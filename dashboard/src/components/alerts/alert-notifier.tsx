@@ -5,12 +5,10 @@ import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { toast, Toaster } from "sonner";
 import { AlertToastCard } from "@/components/alerts/alert-toast";
-import { useCaseload } from "@/hooks/use-caseload";
-import { findPatientFor } from "@/lib/data/patients";
+import { findPatient, useCaseload } from "@/hooks/use-caseload";
 import { alertState, type Alert } from "@/lib/vitals/alerts";
 import { useAlertPanel } from "@/stores/alert-panel";
 import { onAlertEvent, useAlerts } from "@/stores/alerts";
-import { useSession } from "@/stores/session";
 
 const DOCK_ID = "critical-alerts";
 const QUIET_AFTER_MS = 10_000;
@@ -59,7 +57,7 @@ export function AlertNotifier() {
 
       const alert = pending.find((item) => item.escalatedAt !== null) ?? pending[0];
       const urgent = pending.some((item) => item.escalatedAt !== null);
-      const patient = findPatientFor(useSession.getState().clinicianId, alert.patientId);
+      const patient = findPatient(alert.patientId);
       shown = signature;
 
       toast.custom(

@@ -2,9 +2,9 @@
 
 Write the tests **before** you build each part, then fill in the results with screenshots. Every requirement in `requirements-checklist.md` should have at least one test. This becomes your test evidence for the report.
 
-Status on 28 November 2026.
-- **Dashboard:** `npm test` in `dashboard/` (Vitest) passes **113 of 113** (7 files).
-- **Python:** `pytest` in the project folder passes **123 of 123**. This covers rules, NEWS2, cleaning, the simulator and live feed, faults, history features, the model and alert helpers, the starter's saved-model tests, and **23 API tests** that run the real application, with the real model, against a fresh database.
+Status on 29 November 2026.
+- **Dashboard:** `npm test` in `dashboard/` (Vitest) passes **129 of 129** (8 files), including 16 tests of how API answers become what the dashboard shows.
+- **Python:** `pytest` in the project folder passes **129 of 129**. This covers rules, NEWS2, cleaning, the simulator and live feed, faults, history features, the model and alert helpers, the starter's saved-model tests, and **29 API tests** that run the real application, with the real model, against a fresh database.
 - "Live" results come from running the broker, the API and 60 simulated wearables together (ADR 4).
 - Test names in quotes are the automatic tests.
 
@@ -32,5 +32,7 @@ Status on 28 November 2026.
 | T20 | R9, R11 | Stop the broker while the feed runs and a patient deteriorates | The device keeps warning; no reading is lost; the cloud catches up | Broker stopped for 21 s: the devices raised 39 local edge warnings and buffered their readings; on reconnection they delivered all 1,273 and the API reconnected by itself; the cloud opened P001's alert stamped with the time the reading was taken during the outage (ADR 4) | Pass |
 | T21 | R2, R11 | Measure time from a reading being taken to it being classified and stored | Well inside the 3-second reading interval | 60 patients at one reading every 3 s: median 0.7 s, 95th percentile 1.3 s; the API handles about 50 readings a second (ADR 4) | Pass |
 | T22 | R5, R7 | Sign in with a wrong password, an unknown email, no token, after sign-out, and post a reading without the device key | Refused, without revealing which accounts exist | `tests/test_api.py`: wrong password and unknown email get identical 401 answers; no or invalid token 401; signing out ends the session; readings need the device key | Pass |
-
-Automatic tests live in `tests/` and run with `pytest`. Add one each time you find a bug, so it cannot come back.
+| T23 | R5 | Through the dashboard's own server: no cookie, a request from another site, the device endpoint, signing in, opening another clinician's patient, signing out | Refused where it should be; the token never reaches the page's code | No cookie 401; Origin `evil.example` 403; `/api/readings` 404 (not on the allowed list); sign-in returns the clinician only and sets an httpOnly cookie limited to `/api`; `P002` 403 "This patient is not on your list"; after sign-out 401 (run on 29 Nov) | Pass |
+| T24 | R2, R3, R8 | Sign in to the connected dashboard and watch a patient | Readings stored by the API appear within about a second, with the model's verdict and probabilities | Dashboard loaded Dr Okafor's 20 patients and their latest readings from the API; every reading carried the model's probabilities; screenshot to add | Pass |
+| T25 | R4 | Press Simulate deterioration on the connected dashboard | The API sends the command to that patient's device; one alert appears, says whether the model or a red flag decided, and can be acknowledged | `POST /api/patients/P001/deteriorate` accepted (202); alert and acknowledgement shown on the dashboard; screenshot to add | Pass |
+| T26 | R9, R11 | Stop the API while the dashboard is open, then start it again | A warning banner, no false alerts, and the dashboard catches up by itself | Banner "Cannot reach the Smart Vitals service"; patients show Delayed then Offline; polling resumes on its own; screenshot to add | To check in preview |

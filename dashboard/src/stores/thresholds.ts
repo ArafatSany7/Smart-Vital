@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { USES_API } from "@/lib/mode";
 import { DEFAULT_THRESHOLDS, type Thresholds } from "@/lib/vitals/rules";
 import { isDefaultThresholds } from "@/lib/vitals/threshold-editor";
 
@@ -13,6 +14,8 @@ interface ThresholdState {
   overrides: Record<string, ThresholdOverride>;
   save: (patientId: string, thresholds: Thresholds, by: string, at: number) => void;
   reset: (patientId: string) => void;
+  replaceAll: (overrides: Record<string, ThresholdOverride>) => void;
+  setOverride: (patientId: string, override: ThresholdOverride | null) => void;
 }
 
 export const useThresholdStore = create<ThresholdState>()(
@@ -32,10 +35,19 @@ export const useThresholdStore = create<ThresholdState>()(
           delete overrides[patientId];
           return { overrides };
         }),
+      replaceAll: (overrides) => set({ overrides }),
+      setOverride: (patientId, override) =>
+        set((state) => {
+          const overrides = { ...state.overrides };
+          if (override) overrides[patientId] = override;
+          else delete overrides[patientId];
+          return { overrides };
+        }),
     }),
     {
       name: "smart-vitals-thresholds",
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => (USES_API ? {} : { overrides: state.overrides }),
       skipHydration: true,
     },
   ),

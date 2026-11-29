@@ -44,10 +44,20 @@ export interface VitalScore {
   status: Status;
 }
 
+export type DecisionMethod = "rule" | "model" | "red_flag";
+
+export interface Probabilities {
+  normal: number;
+  warning: number;
+  critical: number;
+}
+
 export interface Classification {
   status: Status;
   points: number;
   vitals: VitalScore[];
+  method?: DecisionMethod;
+  probabilities?: Probabilities | null;
 }
 
 export function statusFromPoints(points: number): Status {

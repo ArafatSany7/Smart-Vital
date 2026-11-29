@@ -59,6 +59,8 @@ def ingest(session, message, classifier, history_readings=10, source="mqtt", now
         Reading.message_id == data.message_id,
         and_(Reading.patient_id == patient.id, Reading.reading_time == reading_time))))
     if seen is not None:
+        patient.duplicates += 1
+        session.commit()
         return {"outcome": "duplicate", "reading_id": seen}
     values = {name: getattr(data, name) for name in VITALS}
     if not patient.diabetic:
@@ -82,9 +84,14 @@ def ingest(session, message, classifier, history_readings=10, source="mqtt", now
         session.flush()
     except IntegrityError:
         session.rollback()
+        patient = session.get(Patient, data.patient_id)
+        patient.duplicates += 1
+        session.commit()
         return {"outcome": "duplicate"}
     event = None
     patient.last_received_at = now
+    patient.late_readings += int(late)
+    patient.rejected_readings += int(bool(rejected))
     if not late:
         patient.last_reading_at = reading_time
         patient.last_status = result["status"]

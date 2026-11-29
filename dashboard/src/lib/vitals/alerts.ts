@@ -1,4 +1,4 @@
-import type { Classification } from "./rules";
+import type { Classification, DecisionMethod } from "./rules";
 import type { Reading, ScoredVitalKey } from "./types";
 
 export const RESOLVE_AFTER_NORMAL_READINGS = 3;
@@ -27,6 +27,8 @@ export interface Alert {
   resolvedAt: number | null;
   historical: boolean;
   carriedOver: boolean;
+  method?: DecisionMethod;
+  pCritical?: number | null;
 }
 
 export type AlertState = "open" | "acknowledged" | "resolved";

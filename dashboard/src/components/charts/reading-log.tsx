@@ -7,9 +7,11 @@ import { StatusBadge } from "@/components/ui/status";
 import { Tile } from "@/components/ui/tile";
 import { usePatientData } from "@/hooks/use-patient-feed";
 import { cn } from "@/lib/cn";
-import { formatClock, formatValue, VITAL_DISPLAY } from "@/lib/vitals/display";
+import { USES_API } from "@/lib/mode";
+import { formatClock, formatPercent, formatValue, VITAL_DISPLAY } from "@/lib/vitals/display";
 import type { HistoryEntry } from "@/lib/vitals/feed";
 import type { ScoredVitalKey, VitalKey } from "@/lib/vitals/types";
+import { deliveryNote } from "@/lib/vitals/verdict";
 
 const PAGE = 40;
 
@@ -21,7 +23,10 @@ const cellTone = {
 
 function notesFor(entry: HistoryEntry, columns: ScoredVitalKey[]): string[] {
   const notes: string[] = [];
+  if (entry.method === "red_flag") notes.push("Red flag");
   if (entry.late) notes.push("Arrived late");
+  const delivery = deliveryNote(entry.reading.timestamp, entry.receivedAt);
+  if (delivery && !entry.late) notes.push(delivery);
   if (entry.rejected.length > 0) {
     notes.push(`Rejected ${entry.rejected.map((key) => labelFor(key)).join(", ")}`);
   }
@@ -38,7 +43,7 @@ function labelFor(key: VitalKey): string {
 }
 
 function toCsv(entries: HistoryEntry[], columns: ScoredVitalKey[]): string {
-  const header = ["timestamp_iso", "patient_id", "heart_rate", "spo2", "systolic_bp", "diastolic_bp", "temperature", "glucose", "status", "points", "notes"];
+  const header = ["timestamp_iso", "patient_id", "heart_rate", "spo2", "systolic_bp", "diastolic_bp", "temperature", "glucose", "status", "decided_by", "p_critical", "points", "notes"];
   const rows = entries.map((entry) => {
     const r = entry.reading;
     return [
@@ -51,6 +56,8 @@ function toCsv(entries: HistoryEntry[], columns: ScoredVitalKey[]): string {
       r.temperature,
       r.glucose,
       entry.status,
+      entry.method ?? "rule",
+      entry.probabilities ? entry.probabilities.critical : null,
       entry.points,
       `"${notesFor(entry, columns).join("; ")}"`,
     ]
@@ -149,6 +156,7 @@ export function ReadingLog({
                 </Th>
               ))}
               <Th>Status</Th>
+              {USES_API ? <Th className="text-right">Chance of Critical</Th> : null}
               <Th>Notes</Th>
             </tr>
           </thead>
@@ -166,6 +174,11 @@ export function ReadingLog({
                   <td className="px-3 py-1.5">
                     <StatusBadge status={entry.status} />
                   </td>
+                  {USES_API ? (
+                    <td className="numeric px-3 py-2 text-right whitespace-nowrap text-ink-muted">
+                      {entry.probabilities ? formatPercent(entry.probabilities.critical) : "—"}
+                    </td>
+                  ) : null}
                   <td className="min-w-48 px-3 py-2 text-xs text-ink-muted">
                     {notes.length > 0 ? notes.join(" · ") : null}
                   </td>

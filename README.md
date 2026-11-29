@@ -16,7 +16,8 @@ Readings come from simulated wearables on the patient side (the edge) and travel
 
 **Current status (29 November 2026):**
 - **Built, connected and tested:** the simulator, the trained model, the backend (MQTT feed, API, database, alerts and access control) and the clinician dashboard, which now shows the API's live readings, the model's verdict and confidence, and its alerts.
-- **To do:** running the containers once Docker is available, screenshots, the ethics and security write-up, and the report.
+- **Written:** ethics, security and sustainability checklist with a threat model, test evidence with screenshots, a full report draft (`docs/report/report.md`) and the presentation plan.
+- **To do:** running the containers once Docker is available, the open test T27, and finishing the report.
 
 ## How the requirements are met
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).

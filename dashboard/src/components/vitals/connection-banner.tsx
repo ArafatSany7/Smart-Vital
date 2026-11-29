@@ -16,8 +16,8 @@ export function ConnectionBanner() {
       <WifiOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <p>
         <span className="font-medium">Cannot reach the Smart Vitals service. Retrying…</span>{" "}
-        The values on screen may be out of date. Patients&apos; devices keep checking their
-        readings and hold them until the service is back, so no reading is lost.
+        The values on screen may be out of date and new alerts cannot reach you. Patients&apos;
+        devices keep checking their own readings and warn locally.
       </p>
     </div>
   );

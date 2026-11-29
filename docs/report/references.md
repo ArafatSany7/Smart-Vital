@@ -15,3 +15,8 @@ Add each source as you use it, and cite it in the text as (Author, year). Check 
 - Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M. and Duchesnay, É. (2011) 'Scikit-learn: machine learning in Python', *Journal of Machine Learning Research*, 12, pp. 2825–2830.
 - Royal College of Physicians (2017) *National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS*. London: RCP. Thresholds used in `src/news2.py` checked against Chart 1 (the NEWS scoring system) and Chart 2 (thresholds and triggers).
 - Sjoding, M.W., Dickson, R.P., Iwashyna, T.J., Gay, S.E. and Valley, T.S. (2020) 'Racial bias in pulse oximetry measurement', *New England Journal of Medicine*, 383(25), pp. 2477–2478.
+- *Data Protection Act 2018*, c. 12. London: The Stationery Office.
+- Shostack, A. (2014) *Threat modeling: designing for security*. Indianapolis, IN: Wiley.
+- *UK General Data Protection Regulation* (Regulation (EU) 2016/679 as retained in UK law by the European Union (Withdrawal) Act 2018).
+- Kleppmann, M. (2017) *Designing data-intensive applications*. Sebastopol, CA: O'Reilly Media.
+- OASIS (2014) *MQTT Version 3.1.1*. Edited by A. Banks and R. Gupta. OASIS Standard.
